@@ -147,6 +147,12 @@ except:
 localizer = Localizer(MAIN_CFG["Other"]["language"])
 
 try:
+    from Utils.tg_ws_proxy import ensure_tg_ws_proxy_from_config
+    ensure_tg_ws_proxy_from_config(MAIN_CFG)
+except Exception:
+    logger.debug("Не удалось автозапустить MTProto-прокси tg-ws.", exc_info=True)
+
+try:
     Cardinal(MAIN_CFG, AD_CFG, AR_CFG, RAW_AR_CFG, VERSION).init().run()
 except KeyboardInterrupt:
     logger.info("Завершаю программу...")  # locale

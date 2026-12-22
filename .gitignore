@@ -1,6 +1,7 @@
 /venv
 /venv2
-/__pycache__
+__pycache__/
+*.pyc
 /.idea
 /FunPayAPI/__pycache__
 /logs

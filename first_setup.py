@@ -9,6 +9,7 @@ import telebot
 from colorama import Fore, Style
 from Utils.cardinal_tools import validate_proxy, hash_password, build_proxy, check_proxy
 from Utils.config_loader import load_main_config
+from Utils.tg_ws_proxy import setup_tg_ws_proxy_wizard
 
 # locale#locale#locale
 default_config = {
@@ -81,6 +82,13 @@ default_config = {
         "enable": "0",
         "proxy": "",
         "check": "0"
+    },
+
+    "TgWsProxy": {
+        "enable": "0",
+        "exePath": "",
+        "configPath": "",
+        "link": ""
     },
 
     "Other": {
@@ -206,14 +214,13 @@ def first_setup():
             config.set("FunPay", "user_agent", user_agent)
         break
 
-    print(f"\n{Fore.MAGENTA}{Style.BRIGHT}┌── {Fore.CYAN}" f"Если хочешь использовать IPv4 прокси ДЛЯ ДОСТУПА К TELEGRAM"
-          f" – укажи их в формате scheme://login:password@ip:port, login:password@ip:port или ip:port."
-          f" Если ты не знаешь, " f"что это такое или они тебе не нужны - просто нажми Enter. " 
-          f"{Fore.RED}(* ^ ω ^){Style.RESET_ALL}")
-    proxy = input_proxy(set_telebot_proxy=True)
+    tg_ws_proxy = setup_tg_ws_proxy_wizard()
 
-    if proxy:
-        config.set("Telegram", "proxy", proxy)
+    if tg_ws_proxy:
+        config.set("TgWsProxy", "enable", "1")
+        config.set("TgWsProxy", "exePath", tg_ws_proxy.get("exe_path") or "")
+        config.set("TgWsProxy", "configPath", tg_ws_proxy.get("config_path") or "")
+        config.set("TgWsProxy", "link", tg_ws_proxy.get("link") or "")
 
 
     while True:
